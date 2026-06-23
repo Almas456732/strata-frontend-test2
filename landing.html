@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="STRATA DEVELOPMENT — система подготовки и реализации земельных активов. Превращаем участок в структурированный инвестиционный продукт.">
+  <meta property="og:title" content="STRATA DEVELOPMENT">
+  <meta property="og:description" content="Система подготовки и реализации земельных активов в Казахстане">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://strata-dev.kz">
+  <title>STRATA DEVELOPMENT — система подготовки и реализации земельных активов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2044402029618114');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2044402029618114&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent:       #00E5B0;
+      --accent-dim:   rgba(0,229,176,0.12);
+      --accent-glow:  rgba(0,229,176,0.28);
+      --bg:           #070b14;
+      --bg-card:      #0d1628;
+      --bg-card2:     #111e35;
+      --text:         #ffffff;
+      --muted:        rgba(255,255,255,0.6);
+      --dim:          rgba(255,255,255,0.3);
+      --border:       rgba(0,229,176,0.22);
+      --border-sub:   rgba(255,255,255,0.07);
+      --r:            16px;
+      --r-sm:         10px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px;
+      transition: background .3s, backdrop-filter .3s;
+    }
+    nav.scrolled {
+      background: rgba(7,11,20,.93);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-sub);
+    }
+    .nav-logo {
+      font-size: 17px; font-weight: 800; color: var(--accent);
+      letter-spacing: .06em; text-decoration: none;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 13px; font-weight: 500; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent) !important; color: #070b14 !important;
+      padding: 7px 16px !important; border-radius: 8px;
+      font-weight: 700 !important; font-size: 12px !important;
+    }
+    .burger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .burger span {
+      width: 22px; height: 2px; background: var(--text);
+      border-radius: 2px; transition: transform .3s, opacity .3s;
+      display: block;
+    }
+    .mob-nav {
+      display: none; position: fixed; inset: 0;
+      background: rgba(7,11,20,.97); z-index: 99;
+      flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    }
+    .mob-nav.open { display: flex; }
+    .mob-nav a {
+      color: var(--text); text-decoration: none;
+      font-size: 20px; font-weight: 600;
+    }
+    .mob-nav a:hover { color: var(--accent); }
+    .mob-nav .mob-close {
+      position: absolute; top: 18px; right: 22px;
+      font-size: 22px; cursor: pointer; color: var(--muted);
+    }
+    .mob-nav .mob-cta {
+      background: var(--accent); color: #070b14 !important;
+      padding: 14px 36px; border-radius: 10px;
+      font-weight: 800 !important; font-size: 15px !important;
+    }
+
+    /* ===== SHARED ===== */
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    section { padding: 88px 24px; }
+    .s-tag {
+      font-size: 11px; font-weight: 700; color: var(--accent);
+      letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .s-title {
+      font-size: clamp(26px, 4.5vw, 44px);
+      font-weight: 800; line-height: 1.15; margin-bottom: 14px;
+    }
+    .s-sub {
+      font-size: clamp(14px, 2vw, 16px); color: var(--muted);
+      max-width: 660px; line-height: 1.75;
+    }
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: .1s; }
+    .d2 { transition-delay: .2s; }
+    .d3 { transition-delay: .3s; }
+    .d4 { transition-delay: .4s; }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100svh; padding: 110px 24px 72px;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 75% 35%, rgba(0,100,70,.22) 0%, transparent 55%),
+        radial-gradient(ellipse 45% 45% at 15% 70%, rgba(0,40,90,.28) 0%, transparent 55%),
+        linear-gradient(155deg, #0b1422 0%, #070b14 50%, #0a1530 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,176,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,176,.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .hero-glow {
+      position: absolute; top: -10%; right: -5%;
+      width: 45vw; height: 55vw; max-width: 600px; max-height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,176,.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-dim); border: 1px solid var(--border);
+      border-radius: 100px; padding: 6px 14px;
+      font-size: 11px; font-weight: 700; color: var(--accent);
+      letter-spacing: .1em; text-transform: uppercase; margin-bottom: 22px;
+    }
+    .hero-pill::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); animation: blink 2s infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:.45; transform:scale(.75); }
+    }
+    .hero-title {
+      font-size: clamp(40px, 8vw, 80px);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -.025em; color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      font-size: clamp(18px, 3.2vw, 30px);
+      font-weight: 600; color: var(--text); margin-bottom: 18px; line-height: 1.25;
+    }
+    .hero-desc {
+      font-size: clamp(14px, 1.8vw, 16px); color: var(--muted);
+      max-width: 520px; line-height: 1.75; margin-bottom: 40px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-main {
+      background: var(--accent); color: #070b14;
+      font-weight: 700; font-size: 15px;
+      padding: 15px 30px; border-radius: 10px;
+      text-decoration: none; display: inline-block;
+      box-shadow: 0 0 32px var(--accent-glow);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 0 44px rgba(0,229,176,.45); }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      font-weight: 600; font-size: 15px;
+      padding: 15px 30px; border-radius: 10px;
+      text-decoration: none; display: inline-block;
+      border: 1px solid var(--border-sub);
+      transition: border-color .2s, background .2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: var(--accent-dim); }
+    .hero-stats {
+      display: flex; gap: 44px; margin-top: 60px; flex-wrap: wrap;
+    }
+    .h-stat-n {
+      font-size: 30px; font-weight: 800; color: var(--accent); line-height: 1;
+    }
+    .h-stat-l {
+      font-size: 12px; color: var(--muted); margin-top: 4px;
+    }
+
+    /* ===== PROBLEM ===== */
+    #problem { background: var(--bg-card); }
+    .party-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px; margin-top: 44px;
+    }
+    .party-card {
+      background: var(--bg); border: 1px solid var(--border-sub);
+      border-radius: var(--r); padding: 22px;
+      transition: border-color .3s;
+    }
+    .party-card:hover { border-color: var(--border); }
+    .party-emo { font-size: 26px; margin-bottom: 10px; }
+    .party-who {
+      font-size: 10px; font-weight: 700; color: var(--accent);
+      letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px;
+    }
+    .party-want { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .party-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    .problems-block { margin-top: 44px; }
+    .problems-label {
+      font-size: 15px; font-weight: 700; margin-bottom: 14px;
+    }
+    .probs-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; margin-bottom: 20px;
+    }
+    .prob-item {
+      background: var(--bg); border: 1px solid var(--border-sub);
+      border-radius: var(--r-sm); padding: 14px 16px;
+      font-size: 13px; color: var(--muted); line-height: 1.5;
+    }
+    .prob-footer {
+      background: rgba(200,40,40,.13);
+      border: 1px solid rgba(220,60,60,.28);
+      border-radius: var(--r-sm); padding: 18px 22px;
+      font-size: 14px; line-height: 1.6;
+    }
+    .prob-footer strong { color: #f87171; }
+
+    /* ===== APPROACH ===== */
+    #approach { background: var(--bg); }
+    .approach-flow {
+      display: flex; align-items: stretch;
+      gap: 0; margin-top: 44px;
+    }
+    .ap-item {
+      flex: 1; background: var(--bg-card);
+      border: 1px solid var(--border-sub);
+      border-radius: var(--r); padding: 28px 20px;
+      text-align: center;
+      transition: border-color .3s, transform .3s;
+      position: relative;
+    }
+    .ap-item:not(:first-child) { margin-left: -1px; border-radius: 0; }
+    .ap-item:first-child { border-radius: var(--r) 0 0 var(--r); }
+    .ap-item:last-child  { border-radius: 0 var(--r) var(--r) 0; }
+    .ap-item:hover { border-color: var(--border); transform: translateY(-4px); z-index: 1; border-radius: var(--r) !important; }
+    .ap-icon { font-size: 36px; margin-bottom: 14px; }
+    .ap-name {
+      font-size: 20px; font-weight: 800; color: var(--accent);
+      margin-bottom: 8px; letter-spacing: -.01em;
+    }
+    .ap-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .ap-desc  { font-size: 12px; color: var(--muted); line-height: 1.55; }
+    .approach-note {
+      margin-top: 24px; text-align: center;
+      font-size: 14px; color: var(--muted); font-style: italic;
+      border: 1px solid var(--border-sub); border-radius: var(--r-sm);
+      padding: 18px 24px; max-width: 660px; margin-left: auto; margin-right: auto;
+    }
+
+    /* ===== HOW ===== */
+    #how { background: var(--bg-card); }
+    .how-grid {
+      display: grid; grid-template-columns: 1fr 300px;
+      gap: 56px; margin-top: 44px; align-items: start;
+    }
+    .steps { display: flex; flex-direction: column; }
+    .step { display: flex; gap: 18px; padding-bottom: 28px; position: relative; }
+    .step:last-child { padding-bottom: 0; }
+    .step-l { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+    .step-n {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; color: var(--accent);
+      position: relative; z-index: 1;
+    }
+    .step-line {
+      width: 2px; flex: 1; margin-top: 3px;
+      background: linear-gradient(to bottom, rgba(0,229,176,.5), rgba(0,229,176,.08));
+    }
+    .step:last-child .step-line { display: none; }
+    .step-r { padding-top: 8px; }
+    .step-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .step-desc  { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    .sidebar { display: flex; flex-direction: column; gap: 12px; }
+    .fmt-card {
+      background: var(--bg); border: 1px solid var(--border-sub);
+      border-radius: var(--r); padding: 18px 20px;
+      transition: border-color .2s;
+    }
+    .fmt-card:hover { border-color: var(--border); }
+    .fmt-title { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 5px; }
+    .fmt-desc  { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .calc-promo {
+      background: var(--accent-dim); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 20px; text-align: center;
+      text-decoration: none; display: block;
+      transition: background .2s;
+    }
+    .calc-promo:hover { background: rgba(0,229,176,.18); }
+    .calc-promo p { font-size: 12px; color: var(--muted); margin-bottom: 7px; }
+    .calc-promo strong { font-size: 14px; font-weight: 700; color: var(--accent); }
+
+    /* ===== VALUE ===== */
+    #value { background: var(--bg); }
+    .value-top {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 18px; margin-top: 44px;
+    }
+    .value-bot {
+      display: grid; grid-template-columns: repeat(2,1fr);
+      gap: 18px; margin-top: 18px;
+      max-width: 660px; margin-left: auto; margin-right: auto;
+    }
+    .v-card {
+      background: var(--bg-card); border: 1px solid var(--border-sub);
+      border-radius: var(--r); padding: 26px 22px;
+      position: relative; overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+    .v-card:hover { border-color: var(--border); transform: translateY(-4px); }
+    .v-card::before {
+      content: '"'; position: absolute; top: -12px; left: 14px;
+      font-size: 80px; color: var(--accent); opacity: .1;
+      font-family: Georgia, serif; line-height: 1; pointer-events: none;
+    }
+    .v-card.green::before { color: #4ade80; }
+    .v-icon { font-size: 32px; margin-bottom: 10px; }
+    .v-title {
+      font-size: 18px; font-weight: 800;
+      color: var(--accent); margin-bottom: 14px;
+    }
+    .v-card.green .v-title { color: #4ade80; }
+    .v-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .v-list li {
+      font-size: 13px; color: var(--muted);
+      display: flex; gap: 8px; align-items: flex-start; line-height: 1.4;
+    }
+    .v-list li::before { content: '·'; color: var(--accent); flex-shrink: 0; }
+    .v-card.green .v-list li::before { color: #4ade80; }
+
+    /* ===== TEAM ===== */
+    #team { background: var(--bg-card); }
+    .team-cards {
+      display: grid; grid-template-columns: 1fr;
+      gap: 20px; margin-top: 44px; margin-bottom: 0;
+      max-width: 580px;
+    }
+    .t-card {
+      background: var(--bg); border: 1px solid var(--border-sub);
+      border-radius: var(--r); padding: 26px 24px;
+      display: flex; gap: 18px; align-items: flex-start;
+      transition: border-color .3s;
+    }
+    .t-card:hover { border-color: var(--border); }
+    .t-ava {
+      width: 68px; height: 68px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent-dim); border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800; color: var(--accent);
+    }
+    .t-name { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .t-bio  { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .comps-label { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+    .comps-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 10px;
+    }
+    .comp {
+      display: flex; align-items: center; gap: 9px;
+      background: var(--bg); border: 1px solid var(--border-sub);
+      border-radius: var(--r-sm); padding: 11px 13px;
+      font-size: 12px; color: var(--muted);
+      transition: border-color .2s, color .2s;
+    }
+    .comp:hover { border-color: var(--border); color: var(--text); }
+    .comp-i { font-size: 16px; flex-shrink: 0; }
+
+    /* ===== CTA ===== */
+    #cta {
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,229,176,.09) 0%, transparent 55%),
+        var(--bg);
+      text-align: center;
+    }
+    .cta-title {
+      font-size: clamp(28px, 5.5vw, 54px);
+      font-weight: 800; line-height: 1.15; margin-bottom: 14px;
+    }
+    .cta-sub {
+      font-size: 15px; color: var(--muted);
+      max-width: 460px; margin: 0 auto 44px; line-height: 1.7;
+    }
+    .wa-btns {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .wa-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #22c55e; color: #fff;
+      font-weight: 700; font-size: 14px;
+      padding: 14px 22px; border-radius: 10px;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .wa-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(34,197,94,.35); }
+    .wa-ico { width: 20px; height: 20px; fill: #fff; flex-shrink: 0; }
+    .calc-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent); font-weight: 600; font-size: 14px;
+      text-decoration: none; border: 1px solid var(--border);
+      padding: 13px 22px; border-radius: 10px;
+      transition: background .2s;
+    }
+    .calc-link:hover { background: var(--accent-dim); }
+
+    .mission-block {
+      margin-top: 56px; padding-top: 40px;
+      border-top: 1px solid var(--border-sub);
+    }
+    .mission-q {
+      font-size: 12px; color: var(--muted);
+      letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .mission-txt {
+      font-size: 15px; font-weight: 600;
+      max-width: 520px; margin: 0 auto 20px; line-height: 1.65;
+      color: var(--text);
+    }
+    .values-row {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .val-chip {
+      background: var(--bg-card); border: 1px solid var(--border-sub);
+      border-radius: 100px; padding: 7px 16px;
+      font-size: 12px; color: var(--muted); font-weight: 500;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #040710; padding: 22px 24px;
+      text-align: center; font-size: 12px; color: var(--dim);
+      border-top: 1px solid var(--border-sub);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ===== FLOAT WA ===== */
+    .wa-float {
+      position: fixed; bottom: 26px; right: 22px;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: #22c55e; z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 18px rgba(34,197,94,.4);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 26px rgba(34,197,94,.6); }
+    .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .burger     { display: flex; }
+
+      section { padding: 64px 20px; }
+
+      #hero { padding: 88px 20px 56px; }
+      .hero-stats { gap: 28px; margin-top: 44px; }
+
+      .party-grid { grid-template-columns: 1fr; }
+      .probs-grid  { grid-template-columns: 1fr 1fr; }
+
+      .approach-flow { flex-direction: column; gap: 12px; }
+      .ap-item, .ap-item:first-child, .ap-item:last-child,
+      .ap-item:not(:first-child) {
+        border-radius: var(--r) !important;
+        margin-left: 0;
+      }
+      .ap-item:hover { transform: none; }
+
+      .how-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .value-top { grid-template-columns: 1fr; }
+      .value-bot { grid-template-columns: 1fr; max-width: 100%; }
+
+      .team-cards { grid-template-columns: 1fr; }
+      .t-card     { flex-direction: column; }
+
+      .comps-grid { grid-template-columns: 1fr 1fr; }
+
+      .wa-btns { flex-direction: column; align-items: center; }
+    }
+
+    @media (max-width: 480px) {
+      .probs-grid  { grid-template-columns: 1fr; }
+      .comps-grid  { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====== NAV ====== -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">STRATA</a>
+  <ul class="nav-links">
+    <li><a href="#problem">Проблема</a></li>
+    <li><a href="#approach">Подход</a></li>
+    <li><a href="#how">Как работаем</a></li>
+    <li><a href="#value">Ценность</a></li>
+    <li><a href="#team">Команда</a></li>
+    <li><a href="/calculator.html" class="nav-cta">Калькулятор</a></li>
+  </ul>
+  <div class="burger" id="burger" onclick="mobToggle()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mob-nav" id="mobNav">
+  <span class="mob-close" onclick="mobToggle()">✕</span>
+  <a href="#problem" onclick="mobToggle()">Проблема</a>
+  <a href="#approach" onclick="mobToggle()">Подход</a>
+  <a href="#how" onclick="mobToggle()">Как работаем</a>
+  <a href="#value" onclick="mobToggle()">Ценность</a>
+  <a href="#team" onclick="mobToggle()">Команда</a>
+  <a href="#cta" onclick="mobToggle()" style="color:var(--accent)">Связаться</a>
+  <a href="/calculator.html" class="mob-cta">Калькулятор</a>
+</div>
+
+<!-- ====== HERO ====== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="wrap hero-content">
+    <div class="hero-pill">Казахстан · Земельные активы</div>
+    <h1 class="hero-title">STRATA<br>DEVELOPMENT</h1>
+    <p class="hero-sub">Система подготовки и реализации<br>земельных активов</p>
+    <p class="hero-desc">
+      Мы не продаём землю как сырьё — мы превращаем участок
+      в структурированный инвестиционный продукт через системную
+      экспертизу, финансовое моделирование и правильную реализацию.
+    </p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn-main">Оставить заявку</a>
+      <a href="#problem" class="btn-ghost">Узнать больше</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="h-stat-n">7</div>
+        <div class="h-stat-l">шагов от отбора до сделки</div>
+      </div>
+      <div>
+        <div class="h-stat-n">NDA</div>
+        <div class="h-stat-l">полная конфиденциальность</div>
+      </div>
+      <div>
+        <div class="h-stat-n">Case<br>by case</div>
+        <div class="h-stat-l">индивидуальный подход</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROBLEM ====== -->
+<section id="problem">
+  <div class="wrap">
+    <p class="s-tag reveal">Ситуация на рынке</p>
+    <h2 class="s-title reveal">Рынок земельных активов<br>работает хаотично</h2>
+    <p class="s-sub reveal">
+      Земля — ключевой невосполняемый ресурс, который часто реализуется без качественной
+      проработки и без согласования интересов сторон. Отсутствие структуры приводит
+      к неэффективному освоению территории и потере ценности.
+    </p>
+
+    <div class="party-grid">
+      <div class="party-card reveal d1">
+        <div class="party-emo">🏘️</div>
+        <div class="party-who">Собственник ЗУ</div>
+        <div class="party-want">«Быстро и Дорого!»</div>
+        <div class="party-desc">Завышенные ожидания без обоснования — участок годами висит на рынке или продаётся ниже реального потенциала.</div>
+      </div>
+      <div class="party-card reveal d2">
+        <div class="party-emo">🏗️</div>
+        <div class="party-who">Девелопер</div>
+        <div class="party-want">«В партнёрстве и дешевле!»</div>
+        <div class="party-desc">Тратит ресурсы на due diligence сырых участков — без гарантии качества и прозрачной экономики.</div>
+      </div>
+      <div class="party-card reveal d3">
+        <div class="party-emo">🏛️</div>
+        <div class="party-who">Городские власти</div>
+        <div class="party-want">«Только там, где нужно»</div>
+        <div class="party-desc">Застройка идёт хаотично, не там, где нужен город, социальная нагрузка не просчитана.</div>
+      </div>
+      <div class="party-card reveal d4">
+        <div class="party-emo">💼</div>
+        <div class="party-who">Инвестор</div>
+        <div class="party-want">«Быстро и с доходностью»</div>
+        <div class="party-desc">Нет структурированного продукта для входа — только хаотичные предложения без прозрачной экономики.</div>
+      </div>
+    </div>
+
+    <div class="prob-footer reveal" style="margin-top:32px">
+      <strong>В итоге все стороны теряют:</strong> собственники участков, девелоперские компании, городские власти и, самое главное, жители города.
+    </div>
+  </div>
+</section>
+
+<!-- ====== APPROACH ====== -->
+<section id="approach">
+  <div class="wrap">
+    <p class="s-tag reveal">Наш подход</p>
+    <h2 class="s-title reveal">Ценность проекта формируется<br>не только землёй</h2>
+    <p class="s-sub reveal">
+      Земля — база и невосполняемый ресурс. Но добавленная стоимость возникает не сама по себе,
+      а через правильный продукт, экономику и реализацию.
+    </p>
+
+    <div class="approach-flow" style="margin-top:44px">
+      <div class="ap-item reveal">
+        <div class="ap-icon">🗺️</div>
+        <div class="ap-name">Place</div>
+        <div class="ap-title">Участок</div>
+        <div class="ap-desc">Невосполняемый ресурс и фундамент проекта</div>
+      </div>
+      <div class="ap-item reveal d1">
+        <div class="ap-icon">🏢</div>
+        <div class="ap-name">Product</div>
+        <div class="ap-title">Продукт</div>
+        <div class="ap-desc">Формирует ценность проекта</div>
+      </div>
+      <div class="ap-item reveal d2">
+        <div class="ap-icon">💰</div>
+        <div class="ap-name">Price</div>
+        <div class="ap-title">Цена</div>
+        <div class="ap-desc">Определяет доходность и риски</div>
+      </div>
+      <div class="ap-item reveal d3">
+        <div class="ap-icon">📣</div>
+        <div class="ap-name">Promotion</div>
+        <div class="ap-title">Реализация</div>
+        <div class="ap-desc">Обеспечивает эффективную реализацию</div>
+      </div>
+    </div>
+
+    <p class="approach-note reveal">
+      Без системной проработки этих элементов участок не реализует свой потенциал
+      и позиционируется как сырьё.
+    </p>
+  </div>
+</section>
+
+<!-- ====== HOW ====== -->
+<section id="how">
+  <div class="wrap">
+    <p class="s-tag reveal">Процесс работы</p>
+    <h2 class="s-title reveal">Как работает Strata</h2>
+    <p class="s-sub reveal">Современная система подготовки и реализации земельных активов.</p>
+
+    <div class="how-grid">
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-l"><div class="step-n">1</div><div class="step-line"></div></div>
+          <div class="step-r"><div class="step-title">Поиск / отбор</div><div class="step-desc">Выбираем участки, соответствующие стратегии развития города</div></div>
+        </div>
+        <div class="step reveal d1">
+          <div class="step-l"><div class="step-n">2</div><div class="step-line"></div></div>
+          <div class="step-r"><div class="step-title">Анализ</div><div class="step-desc">Градостроительные условия, рынок, конкуренты</div></div>
+        </div>
+        <div class="step reveal d2">
+          <div class="step-l"><div class="step-n">3</div><div class="step-line"></div></div>
+          <div class="step-r"><div class="step-title">Сценарии</div><div class="step-desc">Несколько вариантов развития проекта</div></div>
+        </div>
+        <div class="step reveal">
+          <div class="step-l"><div class="step-n">4</div><div class="step-line"></div></div>
+          <div class="step-r"><div class="step-title">Product-market fit</div><div class="step-desc">Формируем продукт и оцениваем рынок</div></div>
+        </div>
+        <div class="step reveal d1">
+          <div class="step-l"><div class="step-n">5</div><div class="step-line"></div></div>
+          <div class="step-r"><div class="step-title">Финансовая модель</div><div class="step-desc">Ключевые финансовые показатели проекта</div></div>
+        </div>
+        <div class="step reveal d2">
+          <div class="step-l"><div class="step-n">6</div><div class="step-line"></div></div>
+          <div class="step-r"><div class="step-title">Структура сделки</div><div class="step-desc">Подбираем участников и условия</div></div>
+        </div>
+        <div class="step reveal">
+          <div class="step-l"><div class="step-n">7</div><div class="step-line"></div></div>
+          <div class="step-r"><div class="step-title">Сделка</div><div class="step-desc">Структурирование и сопровождение</div></div>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <p style="font-size:15px;font-weight:700;margin-bottom:2px" class="reveal">Формат работы</p>
+        <div class="fmt-card reveal d1">
+          <div class="fmt-title">Case by case</div>
+          <div class="fmt-desc">Индивидуальный подход к каждому проекту</div>
+        </div>
+        <div class="fmt-card reveal d2">
+          <div class="fmt-title">Конфиденциальность</div>
+          <div class="fmt-desc">Полная защита информации (NDA)</div>
+        </div>
+        <div class="fmt-card reveal d3">
+          <div class="fmt-title">Гибкость</div>
+          <div class="fmt-desc">Разные форматы участия и вход в проекты</div>
+        </div>
+        <a href="/calculator.html" class="calc-promo reveal">
+          <p>Хотите посчитать экономику участка?</p>
+          <strong>Открыть калькулятор →</strong>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== VALUE ====== -->
+<section id="value">
+  <div class="wrap">
+    <p class="s-tag reveal">Кому это нужно</p>
+    <h2 class="s-title reveal">Ценность для каждой стороны</h2>
+
+    <div class="value-top">
+      <div class="v-card reveal">
+        <div class="v-icon">🏘️</div>
+        <div class="v-title">Продавец</div>
+        <ul class="v-list">
+          <li>Раскрытие потенциала участка</li>
+          <li>Раскрытие добавленной стоимости</li>
+          <li>Сокращение срока реализации</li>
+          <li>Shortlist целевых покупателей</li>
+        </ul>
+      </div>
+      <div class="v-card reveal d1">
+        <div class="v-icon">🏗️</div>
+        <div class="v-title">Девелопер</div>
+        <ul class="v-list">
+          <li>Отфильтрованные участки</li>
+          <li>Качественная аналитика</li>
+          <li>Прозрачная экономика</li>
+          <li>Экономия ресурсов</li>
+        </ul>
+      </div>
+      <div class="v-card reveal d2">
+        <div class="v-icon">💼</div>
+        <div class="v-title">Инвестор</div>
+        <ul class="v-list">
+          <li>Структурированный вход</li>
+          <li>Снижение рисков</li>
+          <li>Доступ к сделкам</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====== TEAM ====== -->
+<section id="team">
+  <div class="wrap">
+    <p class="s-tag reveal">Команда</p>
+    <h2 class="s-title reveal">Кто мы</h2>
+
+    <div class="team-cards">
+      <div class="t-card reveal">
+        <div class="t-ava">АА</div>
+        <div>
+          <div class="t-name">Асан-Али Жумабаев</div>
+          <div class="t-bio">
+            Более 13 лет в девелопменте.<br>
+            Опыт в лидирующей девелоперской компании на уровне ТОП-менеджмента.<br>
+            Зарубежный опыт: Украина, Узбекистан.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section id="cta">
+  <div class="wrap">
+    <p class="s-tag reveal" style="text-align:center">Готовы начать?</p>
+    <h2 class="cta-title reveal">Обсудим ваш участок</h2>
+    <p class="cta-sub reveal">
+      Напишите напрямую или оставьте заявку через калькулятор —
+      разберём кейс и покажем потенциал актива.
+    </p>
+
+    <div class="wa-btns reveal">
+      <a href="https://wa.me/77775553555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BE%D0%BA"
+         class="wa-btn" target="_blank" rel="noopener">
+        <svg class="wa-ico" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Тимур — +7 777 555 35 55
+      </a>
+      <a href="https://wa.me/77018422334?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BE%D0%BA"
+         class="wa-btn" target="_blank" rel="noopener">
+        <svg class="wa-ico" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Асан-Али — +7 701 842 23 34
+      </a>
+    </div>
+
+    <a href="/calculator.html" class="calc-link reveal">
+      🧮 Оставить заявку через калькулятор
+    </a>
+
+    <div class="mission-block reveal">
+      <p class="mission-q">Миссия</p>
+      <p class="mission-txt">
+        Сделать рынок земельных активов прозрачным, эффективным и системным,
+        обеспечивая качественную реализацию проектов.
+      </p>
+      <div class="values-row">
+        <span class="val-chip">Порядочность</span>
+        <span class="val-chip">Справедливость</span>
+        <span class="val-chip">Ответственность</span>
+        <span class="val-chip">Среда для жизни</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 STRATA DEVELOPMENT · ИП Жумабаев Асан-Али Кайратович ·
+  <a href="/calculator.html">Калькулятор</a>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/77018422334?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BE%D0%BA"
+   class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
+
+  // Mobile nav
+  function mobToggle() {
+    document.getElementById('mobNav').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Meta Pixel events on CTA clicks (раскомментируйте когда добавите Pixel)
+  // document.querySelectorAll('.wa-btn, .btn-main, .calc-link').forEach(el => {
+  //   el.addEventListener('click', () => typeof fbq !== 'undefined' && fbq('track', 'Contact'));
+  // });
+</script>
+</body>
+</html>
