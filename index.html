@@ -849,19 +849,23 @@ function D(){
       let sx=0,sy=0;for(const p of ring){sx+=p[0];sy+=p[1];}
       lon=sx/ring.length; lat=sy/ring.length;
     } else {
-      // Полигона нет → fallback на /api/geo/:cad по кадастру
+      // Полигона нет в состоянии → fallback: тянем геометрию напрямую из /api/geo/:cad по кадастру.
+      // ВАЖНО: /api/geo отдаёт FeatureCollection {features:[{geometry:{rings:[...]}}]} в WGS84 (wkid 4326),
+      // а НЕ {ok,lat,lon} — поэтому берём первое кольцо и считаем центроид сами (как в основном пути выше).
       const cad=(passport.plots||[]).map(p=>p?.cadastre).filter(Boolean)[0];
       if(!cad){if(!silent)alert("Сначала введите кадастровый номер во вкладке «Участок»");return;}
       setOsmLoading(true);
       try{
         const r=await fetch(`/api/geo/${encodeURIComponent(cad.replace(/[^\d]/g,''))}`);
         const j=await r.json();
-        if(!j.ok||!j.lat||!j.lon){
+        const ring2=j&&j.features&&j.features[0]&&j.features[0].geometry&&j.features[0].geometry.rings&&j.features[0].geometry.rings[0];
+        if(!ring2||!ring2.length){
           setOsmLoading(false);
-          if(!silent)alert("Не удалось получить координаты участка из ЕГКН. Загрузите кадастр через «🔍 Загрузить» — тогда полигон подтянётся и OSM заработает.");
+          if(!silent)alert("Не удалось получить геометрию участка из ЕГКН. Загрузите кадастр через «🔍 Загрузить» — тогда полигон подтянётся и OSM заработает.");
           return;
         }
-        lat=j.lat; lon=j.lon;
+        let sx=0,sy=0;for(const p of ring2){sx+=p[0];sy+=p[1];}
+        lon=sx/ring2.length; lat=sy/ring2.length;
       }catch(e){
         setOsmLoading(false);
         if(!silent)alert("Ошибка получения координат: "+e.message);
