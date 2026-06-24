@@ -843,12 +843,11 @@ function D(){
     let lat=null, lon=null;
     const ring=(plotRings||[])[0];
     if(ring&&ring.length){
-      // Есть полигон → берём центроид (Web Mercator → WGS84)
+      // Есть полигон → берём центроид. plotRings уже в WGS84 (градусы [lon,lat]),
+      // т.к. /api/geo и все источники (EGKN/Saulet/ГЗК) отдают outSR=4326 — конвертация НЕ нужна.
+      // (тот же расчёт, что и в market/stats ниже — единый источник истины по координатам)
       let sx=0,sy=0;for(const p of ring){sx+=p[0];sy+=p[1];}
-      const cxMerc=sx/ring.length, cyMerc=sy/ring.length;
-      lon=cxMerc/20037508.34*180;
-      const latRaw=cyMerc/20037508.34*180;
-      lat=180/Math.PI*(2*Math.atan(Math.exp(latRaw*Math.PI/180))-Math.PI/2);
+      lon=sx/ring.length; lat=sy/ring.length;
     } else {
       // Полигона нет → fallback на /api/geo/:cad по кадастру
       const cad=(passport.plots||[]).map(p=>p?.cadastre).filter(Boolean)[0];
